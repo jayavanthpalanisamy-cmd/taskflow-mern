@@ -22,14 +22,19 @@ export default function Login() {
   return (
     <form className="card auth-form" onSubmit={handleSubmit}>
       <h2>Log in</h2>
-      <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+      />
       <input
         type="password"
         placeholder="Password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={(event) => setPassword(event.target.value)}
       />
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
       <button type="submit">Log in</button>
       <p>
         No account? <Link to="/register">Register</Link>

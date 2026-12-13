@@ -1,5 +1,5 @@
 const { STATUSES, PRIORITIES } = require('../models/Task');
-const { parseDueDate } = require('../utils/dateHelpers');
+const { isFutureDueDate, parseDueDate } = require('../utils/dateHelpers');
 
 function validateRegister(req, res, next) {
   const { name, email, password } = req.body;
@@ -23,8 +23,13 @@ function validateTask(req, res, next) {
   if (priority && !PRIORITIES.includes(priority)) {
     return res.status(400).json({ message: `Priority must be one of: ${PRIORITIES.join(', ')}` });
   }
-  if (dueDate && !parseDueDate(dueDate)) {
-    return res.status(400).json({ message: 'Due date is invalid' });
+  if (dueDate) {
+    if (!parseDueDate(dueDate)) {
+      return res.status(400).json({ message: 'Due date is invalid' });
+    }
+    if (!isFutureDueDate(dueDate)) {
+      return res.status(400).json({ message: 'Due date must be after today' });
+    }
   }
   next();
 }
