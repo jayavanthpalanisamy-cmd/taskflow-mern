@@ -18,7 +18,12 @@ export default function Register() {
       await register(form.name, form.email, form.password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
+      setError(
+        err.response?.data?.message ||
+          (err.request
+            ? 'Cannot connect to the TaskFlow server. Make sure the API is running.'
+            : 'Registration failed')
+      );
     }
   }
 
@@ -31,12 +36,22 @@ export default function Register() {
       <p className="eyebrow">A FRESH START</p>
       <h2>Make room<br />for what matters.</h2>
       <p className="auth-copy">Create your account and get moving.</p>
-      <input name="name" placeholder="Name" value={form.name} onChange={handleChange} />
-      <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
+      <input name="name" placeholder="Name" autoComplete="name" required value={form.name} onChange={handleChange} />
+      <input
+        name="email"
+        type="email"
+        placeholder="Email"
+        autoComplete="email"
+        required
+        value={form.email}
+        onChange={handleChange}
+      />
       <input
         name="password"
         type="password"
         placeholder="Password (min 6 chars)"
+        autoComplete="new-password"
+        required
         value={form.password}
         onChange={handleChange}
       />

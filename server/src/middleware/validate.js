@@ -12,6 +12,15 @@ function validateRegister(req, res, next) {
   next();
 }
 
+function validateLogin(req, res, next) {
+  const { email, password } = req.body;
+  if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+    return res.status(400).json({ message: 'Email and password are required' });
+  }
+  req.body.email = email.trim().toLowerCase();
+  next();
+}
+
 function validateTask(req, res, next) {
   const { title, status, priority, dueDate } = req.body;
   if (req.method === 'POST' && !title) {
@@ -34,4 +43,4 @@ function validateTask(req, res, next) {
   next();
 }
 
-module.exports = { validateRegister, validateTask };
+module.exports = { validateRegister, validateLogin, validateTask };

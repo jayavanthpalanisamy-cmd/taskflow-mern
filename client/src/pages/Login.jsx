@@ -15,7 +15,12 @@ export default function Login() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      setError(
+        err.response?.data?.message ||
+          (err.request
+            ? 'Cannot connect to the TaskFlow server. Make sure the API is running.'
+            : 'Login failed')
+      );
     }
   }
 
@@ -31,12 +36,16 @@ export default function Login() {
       <input
         type="email"
         placeholder="Email"
+        autoComplete="email"
+        required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
       />
       <input
         type="password"
         placeholder="Password"
+        autoComplete="current-password"
+        required
         value={password}
         onChange={(event) => setPassword(event.target.value)}
       />
