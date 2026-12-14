@@ -24,7 +24,13 @@ export default function Register() {
 
   return (
     <form className="card auth-form" onSubmit={handleSubmit}>
-      <h2>Create account</h2>
+      <div className="auth-brand">
+        <span className="brand-mark" aria-hidden="true">T</span>
+        <span>TaskFlow</span>
+      </div>
+      <p className="eyebrow">A FRESH START</p>
+      <h2>Make room<br />for what matters.</h2>
+      <p className="auth-copy">Create your account and get moving.</p>
       <input name="name" placeholder="Name" value={form.name} onChange={handleChange} />
       <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} />
       <input

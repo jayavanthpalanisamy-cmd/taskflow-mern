@@ -21,7 +21,13 @@ export default function Login() {
 
   return (
     <form className="card auth-form" onSubmit={handleSubmit}>
-      <h2>Log in</h2>
+      <div className="auth-brand">
+        <span className="brand-mark" aria-hidden="true">T</span>
+        <span>TaskFlow</span>
+      </div>
+      <p className="eyebrow">WELCOME BACK</p>
+      <h2>Pick up where<br />you left off.</h2>
+      <p className="auth-copy">A little progress, every day.</p>
       <input
         type="email"
         placeholder="Email"
